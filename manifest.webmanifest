@@ -1,0 +1,9 @@
+{
+  "name": "Life Mindmap",
+  "short_name": "LifeMap",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#03050d",
+  "theme_color": "#090718",
+  "description": "A gamified life management mindmap for paths, milestones, tasks, rewards, and daily focus."
+}

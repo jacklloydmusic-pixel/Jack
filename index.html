@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090718" />
+    <title>Life Mindmap</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <section class="profile">
+          <div class="avatar"><span></span></div>
+          <div>
+            <h1 id="creatorName">Disciplined Creator</h1>
+            <p id="creatorLevel">Level 27</p>
+          </div>
+        </section>
+        <section class="xp-panel">
+          <div class="xp-badge">XP</div>
+          <div class="xp-copy">
+            <strong>7,450 / 10,000</strong>
+            <div class="progress-track"><span style="--fill: 74.5%"></span></div>
+          </div>
+        </section>
+        <section class="resource"><span>🔥</span><strong>23 Day Streak</strong></section>
+        <section class="resource"><span class="gem">◆</span><strong>2,450</strong></section>
+        <nav class="icon-nav" aria-label="App controls">
+          <span class="save-indicator" id="saveIndicator">Saved</span>
+          <button id="musicButton" title="Music">♫</button>
+          <button id="soundButton" title="Sound">◐</button>
+          <button id="settingsButton" title="Settings">⚙</button>
+        </nav>
+      </header>
+
+      <aside class="sidebar">
+        <button class="active"><span>⌂</span>Mindmap</button>
+        <button><span>⌘</span>My Paths</button>
+        <button><span>▣</span>Tasks</button>
+        <button><span>✓</span>Completed</button>
+        <button><span>♕</span>Milestones</button>
+        <button><span>□</span>Rewards</button>
+        <button><span>▥</span>Stats</button>
+        <button><span>▤</span>Journal</button>
+        <div class="focus-mode">
+          <strong><span>✣</span> Focus Mode</strong>
+          <label><input type="checkbox" /><i></i>Off</label>
+        </div>
+      </aside>
+
+      <main>
+        <section class="universe">
+          <canvas id="starfield"></canvas>
+          <svg class="orbit-map" viewBox="0 0 1200 560" aria-hidden="true">
+            <defs>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+              <linearGradient id="pinkLine" x1="0" x2="1"><stop offset="0%" stop-color="#ff3f99" /><stop offset="100%" stop-color="#ff79c8" /></linearGradient>
+            </defs>
+            <g class="orbital-lines">
+              <ellipse cx="590" cy="280" rx="500" ry="120" />
+              <ellipse cx="590" cy="280" rx="430" ry="185" transform="rotate(-18 590 280)" />
+              <ellipse cx="590" cy="280" rx="470" ry="105" transform="rotate(27 590 280)" />
+              <ellipse cx="590" cy="280" rx="360" ry="235" transform="rotate(52 590 280)" />
+              <path d="M310 250 C430 120 520 120 585 220 S750 380 900 250" />
+              <path d="M350 315 C455 430 660 440 820 305" />
+            </g>
+            <g class="links" filter="url(#glow)">
+              <line x1="585" y1="275" x2="640" y2="115" />
+              <line x1="585" y1="275" x2="330" y2="250" />
+              <line x1="585" y1="275" x2="850" y2="265" />
+              <line x1="585" y1="275" x2="520" y2="455" />
+              <line x1="330" y1="250" x2="520" y2="455" />
+              <line x1="640" y1="115" x2="850" y2="265" />
+            </g>
+            <g class="planets">
+              <circle cx="190" cy="80" r="7" />
+              <circle cx="260" cy="120" r="3" />
+              <circle cx="980" cy="145" r="5" />
+              <circle cx="800" cy="70" r="14" />
+              <circle cx="1020" cy="350" r="13" />
+              <circle cx="410" cy="430" r="18" />
+              <circle cx="660" cy="520" r="8" />
+            </g>
+          </svg>
+          <button class="view-universe"><span>◉</span> View Universe</button>
+          <div class="life-node node-love active" data-path="love"><span>♡</span><strong>Love</strong><small>Level 1</small><em>0%</em></div>
+          <div class="life-node node-health" data-path="health"><span>♙</span><strong>Health</strong><small>Level 1</small><em>0%</em></div>
+          <div class="life-node node-wealth" data-path="wealth"><span>£</span><strong>Wealth</strong><small>Level 1</small><em>0%</em></div>
+          <div class="life-node node-happiness" data-path="happiness"><span>☺</span><strong>Happiness</strong><small>Level 1</small><em>0%</em></div>
+          <div class="life-node node-completed"><span>✓</span><strong>Completed</strong><small id="completedCount">0 Tasks</small><em>Completed</em></div>
+          <div class="legend">
+            <p><span class="pink"></span>Active Path</p>
+            <p><span class="blue"></span>In Progress</p>
+            <p><span class="green"></span>Completed</p>
+            <p><span class="gray"></span>Locked</p>
+          </div>
+          <div class="zoom-controls"><button>＋</button><button>－</button><button>⊙</button></div>
+          <button class="how-to">ⓘ How To Play</button>
+        </section>
+
+        <section class="path-board">
+          <header class="path-header">
+            <button class="back-button">‹ Back To Mindmap</button>
+            <div>
+              <h2><span id="pathIcon">♡</span> <span id="pathName">Love Path</span></h2>
+              <p id="pathSubtitle">Level 1: Design Your First Milestone</p>
+            </div>
+            <div class="tabs"><button class="active">Path View</button><button>Task View</button><button>Tree View</button></div>
+          </header>
+          <section class="daily-strip">
+            <div>
+              <span>Today's Focus</span>
+              <strong id="dailyFocusTitle">Design your first milestone</strong>
+            </div>
+            <ol id="dailyFocusList"></ol>
+            <button id="focusSprint">Start Focus Sprint</button>
+          </section>
+          <div class="board-grid">
+            <aside class="journey-panel panel">
+              <h3>Your Journey</h3>
+              <div class="timeline" id="timeline"></div>
+            </aside>
+            <section class="tasks-panel panel">
+              <h3>Current Level Tasks <span>i</span></h3>
+              <div class="task-list" id="taskList"></div>
+              <button class="claim-banner" id="claimBanner"><strong>All Tasks Completed! 🎉</strong><span>Claim your reward and unlock next level</span><b>›</b></button>
+            </section>
+            <aside class="rewards-panel">
+              <div class="panel next-panel"><h3>Ahead: Next Milestones</h3><div id="nextMilestones"></div><button class="wide-button">View All Milestones</button></div>
+              <div class="panel reward-panel"><h3 id="rewardTitle">Level 5 Rewards</h3><div class="reward-cards" id="rewardCards"></div><button class="claim-reward">▣ Claim Reward</button></div>
+              <div class="panel progress-panel"><h3>Path Progress</h3><div class="progress-row"><div class="progress-track"><span id="pathProgressBar"></span></div><strong id="pathProgress">42%</strong></div></div>
+              <blockquote class="panel quote-panel" id="pathQuote">"Start by designing the path you actually want to walk."</blockquote>
+            </aside>
+          </div>
+          <footer class="quick-actions">
+            <button>＋ Add Task</button><button>◎ Daily Focus</button><button>▧ Journal</button><button>▣ Random Quest</button><button>✦ Boost (2)</button>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <dialog class="designer-modal" id="designerModal">
+      <form method="dialog" class="designer-card">
+        <header>
+          <div>
+            <h2 id="designerTitle">Love Path Designer</h2>
+            <p>Add levels, milestones, tasks, and the reward you want to unlock.</p>
+          </div>
+          <button value="close" class="close-modal">×</button>
+        </header>
+        <div class="designer-list" id="designerList"></div>
+        <section class="designer-form">
+          <label>Level <input id="newLevel" placeholder="Level 2" /></label>
+          <label>Milestone <input id="newMilestone" placeholder="Deep Connection" /></label>
+          <label>Reward Icon <input id="newRewardIcon" placeholder="♡" maxlength="2" /></label>
+          <label>Reward <input id="newReward" placeholder="+250 XP, Aura Frame" /></label>
+          <label class="task-entry">Tasks <textarea id="newTasks" placeholder="Have a deep conversation&#10;Plan a no-phone evening&#10;Write an appreciation note"></textarea></label>
+          <button type="button" id="addMilestone">＋ Add Level</button>
+        </section>
+      </form>
+    </dialog>
+    <dialog class="settings-modal" id="settingsModal">
+      <form method="dialog" class="settings-card">
+        <header>
+          <div>
+            <h2>Settings</h2>
+            <p>Customize your profile, resources, life areas, and motion.</p>
+          </div>
+          <button value="close" class="close-modal">×</button>
+        </header>
+        <section class="settings-grid">
+          <label>Name <input id="settingName" /></label>
+          <label>Profile Level <input id="settingLevel" /></label>
+          <label>XP <input id="settingXp" type="number" min="0" /></label>
+          <label>XP Goal <input id="settingXpTarget" type="number" min="1" /></label>
+          <label>Streak <input id="settingStreak" /></label>
+          <label>Crystals <input id="settingCrystals" /></label>
+          <label>Completed Base <input id="settingCompleted" type="number" min="0" /></label>
+          <label>Motion Speed <input id="settingMotionSpeed" type="range" min="0" max="100" /></label>
+          <label class="toggle-setting"><input id="settingMotion" type="checkbox" /> Moving circles</label>
+          <label class="toggle-setting"><input id="settingSound" type="checkbox" /> Sound enabled</label>
+        </section>
+        <h3>Life Areas</h3>
+        <section class="path-settings">
+          <article data-setting-path="love"><strong>Love</strong><input data-field="name" /><input data-field="icon" maxlength="2" /><input data-field="color" type="color" /><textarea data-field="why" placeholder="Why does this path matter?"></textarea></article>
+          <article data-setting-path="health"><strong>Health</strong><input data-field="name" /><input data-field="icon" maxlength="2" /><input data-field="color" type="color" /><textarea data-field="why" placeholder="Why does this path matter?"></textarea></article>
+          <article data-setting-path="wealth"><strong>Wealth</strong><input data-field="name" /><input data-field="icon" maxlength="2" /><input data-field="color" type="color" /><textarea data-field="why" placeholder="Why does this path matter?"></textarea></article>
+          <article data-setting-path="happiness"><strong>Happiness</strong><input data-field="name" /><input data-field="icon" maxlength="2" /><input data-field="color" type="color" /><textarea data-field="why" placeholder="Why does this path matter?"></textarea></article>
+        </section>
+        <h3>Cloud Sync</h3>
+        <section class="settings-grid">
+          <label>Sync Endpoint <input id="settingSyncEndpoint" placeholder="https://your-sync-service.example/api/life" /></label>
+          <label>Sync Key <input id="settingSyncKey" placeholder="private device key" /></label>
+          <label class="toggle-setting"><input id="settingCloudSync" type="checkbox" /> Auto cloud sync</label>
+          <label class="sync-status">Status <strong id="syncStatus">Local only</strong></label>
+        </section>
+        <footer class="settings-actions">
+          <button type="button" id="resetSettings">Reset Defaults</button>
+          <button type="button" id="syncNow">Sync Now</button>
+          <button type="button" id="applySettings">Save Settings</button>
+        </footer>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
